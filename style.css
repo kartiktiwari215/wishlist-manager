@@ -1,0 +1,322 @@
+/* ---------------- Google font ---------------- */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap");
+
+:root {
+  --bg: #000;
+  --card: rgba(255, 255, 255, 0.02);
+  --muted: rgba(234, 252, 255, 0.65);
+  --accent-blue: #00d4ff;
+  --accent-purple: #9b59ff;
+  --danger: #ff5b5b;
+}
+
+/* ---------------- Global ---------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  background: radial-gradient(
+    circle at 10% 15%,
+    #0b0b0b 0%,
+    #000 30%,
+    #000 100%
+  );
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------- Main card ---------------- */
+.main {
+  width: 100%;
+  max-width: 640px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.015),
+    rgba(255, 255, 255, 0.01)
+  );
+  border-radius: 14px;
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px) saturate(120%);
+  position: relative;
+}
+
+/* small neon top strip */
+.main::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+  opacity: 0.09;
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+}
+
+/* ---------------- Heading ---------------- */
+.heading-1 {
+  color: #eafcff;
+  font-size: 26px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+/* ---------------- Form (input + button) ---------------- */
+.todo-form {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+/* input */
+.input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.02);
+  color: #eafcff;
+  font-size: 15px;
+  outline: none;
+  transition: box-shadow 0.12s ease, transform 0.08s ease;
+}
+.input::placeholder {
+  color: rgba(234, 252, 255, 0.4);
+}
+
+.input:focus {
+  box-shadow: 0 0 18px rgba(0, 212, 255, 0.06);
+  border-color: rgba(0, 212, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+/* generic button class (used for add and container buttons) */
+.button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: linear-gradient(
+    90deg,
+    rgba(0, 212, 255, 0.06),
+    rgba(155, 89, 255, 0.04)
+  );
+  color: #eafcff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(155, 89, 255, 0.06);
+}
+
+/* in case Add button uses .btn-primary (fallback) */
+.btn-primary {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: linear-gradient(
+    90deg,
+    rgba(0, 212, 255, 0.08),
+    rgba(155, 89, 255, 0.06)
+  );
+  color: #eafcff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ensure button inside forms doesn't auto-expand on mobile */
+.todo-form .button,
+.todo-form .btn-primary {
+  flex: 0 0 auto;
+}
+
+/* ---------------- Todos container ---------------- */
+.todos-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+/* empty hint */
+.todos-container:empty {
+  min-height: 80px;
+  display: grid;
+  place-items: center;
+  color: rgba(234, 252, 255, 0.22);
+  font-size: 14px;
+}
+
+/* ---------------- Single todo ---------------- */
+.todo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.01),
+    rgba(255, 255, 255, 0.007)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+  transition: transform 0.12s ease, box-shadow 0.12s ease,
+    border-color 0.12s ease;
+  overflow: hidden;
+}
+.todo:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+  border-color: rgba(155, 89, 255, 0.06);
+}
+
+/* left side grouping (dot / label etc) */
+.todo .left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+/* checkbox */
+.t-checkbox {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--accent-blue);
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+/* pointer helper */
+.t-pointer {
+  cursor: pointer;
+}
+
+/* label / todo text (clickable) */
+.todo-text {
+  font-size: 15px;
+  color: #eafcff;
+  user-select: none;
+  word-break: break-word;
+}
+
+/* completed style */
+.checked-todo,
+.todo.completed .todo-text {
+  opacity: 0.7;
+  text-decoration: line-through;
+  color: rgba(234, 252, 255, 0.6);
+}
+
+/* ---------------- action buttons (right) ---------------- */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* delete button container (the <button> around the span) */
+.todo > .button {
+  padding: 8px 10px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* del icon (your span) */
+.del-btn {
+  color: var(--danger);
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+  padding: 2px 6px;
+  border-radius: 6px;
+  transition: background 0.12s ease, transform 0.08s ease;
+}
+.del-btn:hover {
+  background: rgba(255, 91, 91, 0.08);
+  transform: translateY(-2px);
+}
+
+/* accessibility focus outlines for keyboard users */
+.input:focus-visible,
+.button:focus-visible,
+.del-btn:focus-visible {
+  outline: 2px solid rgba(0, 212, 255, 0.12);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* ---------------- small dot accent (optional) ---------------- */
+.todo .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-blue);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.12);
+}
+
+/* ---------------- animation ---------------- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.todo {
+  animation: fadeInUp 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------------- responsive ---------------- */
+@media (max-width: 520px) {
+  .main {
+    padding: 20px;
+    border-radius: 10px;
+  }
+  .heading-1 {
+    font-size: 20px;
+  }
+  .input {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+  .button,
+  .btn-primary {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  .todo-text {
+    font-size: 14px;
+  }
+}
